@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #070709;
+  --color-paper: #EBEAE6;
+  --color-ink-light: #F2F1EC;
+  --color-ink-dark: #0A0A0D;
+  --color-acid: #D4FF00;
+  --color-vermilion: #FF3B1F;
+}
+
+:root {
+  --bg-void: #070709;
+  --bg-paper: #EBEAE6;
+  --ink-light: #F2F1EC;
+  --ink-dark: #0A0A0D;
+  --acid: #D4FF00;
+  --vermilion: #FF3B1F;
+  --grid-line: rgba(235, 234, 230, 0.08);
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 255, 0, 0.35) var(--bg-void);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  color: var(--ink-light);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (pointer: fine) {
+  body.has-kinetic-cursor,
+  body.has-kinetic-cursor a,
+  body.has-kinetic-cursor button,
+  body.has-kinetic-cursor [data-cursor] {
+    cursor: none;
+  }
+}
+
+::selection {
+  background-color: var(--acid);
+  color: var(--ink-dark);
+}
+
+/* Custom WebKit scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(235, 234, 230, 0.2);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--acid);
+}
+
+/* Animated film grain overlay */
+@keyframes film-grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1%); }
+  40% { transform: translate(1%, -2%); }
+  60% { transform: translate(-1%, 2%); }
+  80% { transform: translate(2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.055;
+  background-repeat: repeat;
+  background-size: 96px 96px;
+}
+
+/* Equalizer bars for sound button */
+@keyframes eq-pulse {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eq-pulse 0.85s ease-in-out infinite;
+}
+
+/* Global X-Ray blueprint overlay & wireframe cue */
+.xray-grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  background-image:
+    linear-gradient(to right, rgba(212, 255, 0, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 255, 0, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(212, 255, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 255, 0, 0.05) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+}
+
+[data-xray="true"] .xray-grid-overlay {
+  opacity: 1;
+}
+
+[data-xray="true"] [data-xray-box] {
+  outline: 1px dashed rgba(212, 255, 0, 0.52);
+  outline-offset: 8px;
+}
+
+[data-xray="true"] main section {
+  box-shadow: inset 0 0 0 1px rgba(212, 255, 0, 0.28);
+}
+
+/* Focus rings for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+}
+
+/* Tabular figures helper */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .film-grain {
+    animation: none;
+  }
+
+  .eq-bar {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

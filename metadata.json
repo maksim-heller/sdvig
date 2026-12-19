@@ -1,0 +1,6 @@
+{
+  "name": "СДВИГ",
+  "description": "Лаборатория кинетического веба и цифровых сценариев в Москве",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
